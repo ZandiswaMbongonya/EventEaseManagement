@@ -1,0 +1,59 @@
+﻿@model EventEaseManagement.Models.Event
+
+@{
+    ViewData["Title"] = "Edit Event";
+}
+
+<h2>Edit Event</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="EventId" />
+    <div class="form-group mb-3">
+        <label asp-for="EventName" class="control-label"></label>
+        <input asp-for="EventName" class="form-control" />
+        <span asp-validation-for="EventName" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="EventDate" class="control-label"></label>
+        <input asp-for="EventDate" class="form-control" type="date" value="@Model.EventDate.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="EventDate" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="VenueId" class="control-label"></label>
+        <select asp-for="VenueId" class="form-control" asp-items="@(ViewData["VenueId"] as SelectList)">
+            <option value="">Select a venue</option>
+        </select>
+        <span asp-validation-for="VenueId" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="EventTypeId" class="control-label">Event Type</label>
+        <select asp-for="EventTypeId" class="form-control" asp-items="@(ViewData["EventTypeId"] as SelectList)">
+            <option value="">Select an event type</option>
+        </select>
+        <span asp-validation-for="EventTypeId" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="Description" class="control-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label class="control-label">Event Image</label>
+        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="@Model.EventName" style="max-width: 200px; max-height: 200px;" class="mt-2" />
+        }
+    </div>
+    <div class="form-group mb-3">
+        <input type="submit" value="Save" class="btn btn-primary crud-button edit" />
+        <a asp-action="Index" class="btn btn-secondary crud-button">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

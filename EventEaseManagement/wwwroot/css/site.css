@@ -1,0 +1,42 @@
+/* Page background */
+body {
+    background-color: #f4f7fb;
+}
+
+/* NAVBAR */
+.custom-navbar {
+    background-color: #003366;
+}
+
+.navbar .btn {
+    font-size: 14px;
+    padding: 6px 12px;
+}
+
+/* HOME BOX */
+.home-box {
+    background-color: #e3eaf3;
+    border-radius: 12px;
+    max-width: 800px;
+    margin: auto;
+    padding: 40px;
+}
+
+/* MAIN TITLE */
+.main-title {
+    color: #2f6fed;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+/* SUB TEXT */
+.sub-text {
+    color: #6c757d;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* BUTTON SPACING */
+.home-box .btn {
+    margin: 5px;
+}
