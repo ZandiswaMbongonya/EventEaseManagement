@@ -71,7 +71,8 @@ namespace EventEaseManagement.Controllers
 
             if (duplicateBooking)
             {
-                ModelState.AddModelError(string.Empty, "This venue is already booked for the selected date.");
+                ModelState.AddModelError(string.Empty,
+                    "This venue is already booked for the selected date.");
             }
 
             if (ModelState.IsValid)
@@ -117,7 +118,8 @@ namespace EventEaseManagement.Controllers
 
             if (duplicateBooking)
             {
-                ModelState.AddModelError(string.Empty, "This venue is already booked for the selected date.");
+                ModelState.AddModelError(string.Empty,
+                    "This venue is already booked for the selected date.");
             }
 
             if (ModelState.IsValid)
@@ -165,22 +167,33 @@ namespace EventEaseManagement.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var booking = await _context.Bookings.FindAsync(id);
+            var booking = await _context.Bookings
+                .Include(b => b.Event)
+                .Include(b => b.Venue)
+                .FirstOrDefaultAsync(b => b.BookingId == id);
 
             if (booking == null)
                 return NotFound();
 
-            _context.Bookings.Remove(booking);
-            await _context.SaveChangesAsync();
+            TempData["ErrorMessage"] =
+                "This booking cannot be deleted because it is already linked to an event and venue.";
 
-            TempData["SuccessMessage"] = "Booking deleted successfully.";
             return RedirectToAction(nameof(Index));
         }
 
         private void PopulateDropDowns(object? selectedEvent = null, object? selectedVenue = null)
         {
-            ViewData["EventId"] = new SelectList(_context.Events, "EventId", "EventName", selectedEvent);
-            ViewData["VenueId"] = new SelectList(_context.Venues, "VenueId", "VenueName", selectedVenue);
+            ViewData["EventId"] = new SelectList(
+                _context.Events,
+                "EventId",
+                "EventName",
+                selectedEvent);
+
+            ViewData["VenueId"] = new SelectList(
+                _context.Venues,
+                "VenueId",
+                "VenueName",
+                selectedVenue);
         }
 
         private async Task<bool> BookingExists(int id)
