@@ -44,7 +44,10 @@ namespace EventEaseManagement.Data
             modelBuilder.Entity<EventType>().HasData(
                 new EventType { EventTypeId = 1, TypeName = "Conference" },
                 new EventType { EventTypeId = 2, TypeName = "Wedding" },
-                new EventType { EventTypeId = 3, TypeName = "Concert" }
+                new EventType { EventTypeId = 3, TypeName = "Concert" },
+                new EventType { EventTypeId = 4, TypeName = "Workshop" },
+                new EventType { EventTypeId = 5, TypeName = "Seminar" },
+                new EventType { EventTypeId = 6, TypeName = "Corporate Event" }
             );
 
             base.OnModelCreating(modelBuilder);

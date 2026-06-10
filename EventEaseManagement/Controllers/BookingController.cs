@@ -16,10 +16,16 @@ namespace EventEaseManagement.Controllers
         }
 
         // GET: Booking
-        public async Task<IActionResult> Index(string searchString)
+        public async Task<IActionResult> Index(
+            string searchString,
+            int? eventTypeId,
+            DateTime? startDate,
+            DateTime? endDate,
+            bool? availability)
         {
             var bookings = _context.Bookings
                 .Include(b => b.Event)
+                    
                 .Include(b => b.Venue)
                 .AsQueryable();
 
@@ -30,6 +36,42 @@ namespace EventEaseManagement.Controllers
                     (b.Venue != null && b.Venue.VenueName.Contains(searchString)) ||
                     b.BookingId.ToString().Contains(searchString));
             }
+
+            if (eventTypeId.HasValue)
+            {
+                bookings = bookings.Where(b =>
+                    b.Event != null &&
+                    b.Event.EventTypeId == eventTypeId.Value);
+            }
+
+            if (startDate.HasValue)
+            {
+                bookings = bookings.Where(b =>
+                    b.BookingDate >= startDate.Value);
+            }
+
+            if (endDate.HasValue)
+            {
+                bookings = bookings.Where(b =>
+                    b.BookingDate <= endDate.Value);
+            }
+
+            if (availability.HasValue)
+            {
+                bookings = bookings.Where(b =>
+                    b.Venue != null &&
+                    b.Venue.Availability == availability.Value);
+            }
+
+            ViewBag.EventTypes = new SelectList(
+                _context.EventTypes,
+                "EventTypeId",
+                "TypeName",
+                eventTypeId);
+
+            ViewBag.SelectedAvailability = availability;
+            ViewBag.StartDate = startDate?.ToString("yyyy-MM-dd");
+            ViewBag.EndDate = endDate?.ToString("yyyy-MM-dd");
 
             ViewData["CurrentFilter"] = searchString;
 

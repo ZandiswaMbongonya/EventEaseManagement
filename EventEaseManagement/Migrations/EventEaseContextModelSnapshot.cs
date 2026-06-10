@@ -118,6 +118,21 @@ namespace EventEaseManagement.Migrations
                         {
                             EventTypeId = 3,
                             TypeName = "Concert"
+                        },
+                        new
+                        {
+                            EventTypeId = 4,
+                            TypeName = "Workshop"
+                        },
+                        new
+                        {
+                            EventTypeId = 5,
+                            TypeName = "Seminar"
+                        },
+                        new
+                        {
+                            EventTypeId = 6,
+                            TypeName = "Corporate Event"
                         });
                 });
 
